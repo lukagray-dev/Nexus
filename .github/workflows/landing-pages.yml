@@ -1,0 +1,62 @@
+name: Deploy Nexus landing page
+
+on:
+  push:
+    branches: [master]
+    paths:
+      - landing/**
+      - assets/screenshots/Nexus Child.mp4
+      - assets/screenshots/Nexus Parent.mp4
+      - .github/workflows/landing-pages.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nexus-landing-pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: true
+      - uses: actions/configure-pages@v5
+      - name: Prepare landing page and tutorials
+        shell: pwsh
+        run: |
+          # Publish the page at the project root without exposing the repository.
+          $site = New-Item -ItemType Directory -Path _site
+          Copy-Item landing/styles.css $site.FullName
+          $html = Get-Content -LiteralPath landing/index.html -Raw -Encoding utf8
+          # The original page lives one directory below assets. Pages serves
+          # both from the same root, including under the /Nexus/ project path.
+          $source = "video.src = '../' + file;"
+          if (!$html.Contains($source)) { throw 'Check the tutorial paths in landing/index.html' }
+          $html.Replace($source, "video.src = './' + file;") |
+            Set-Content -LiteralPath _site/index.html -Encoding utf8
+
+          $videos = New-Item -ItemType Directory -Path _site/assets/screenshots -Force
+          foreach ($app in 'Child', 'Parent') {
+            $file = Get-Item -LiteralPath "assets/screenshots/Nexus $app.mp4"
+            # Fail before deployment if checkout returned an LFS pointer.
+            if ($file.Length -lt 1024) { throw "Missing tutorial content for $app" }
+            Copy-Item -LiteralPath $file.FullName -Destination $videos.FullName
+          }
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

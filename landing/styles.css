@@ -1,0 +1,174 @@
+/* Shared dark chrome and editorial typography */
+*{box-sizing:border-box}
+html{background:#000;color:white;scroll-behavior:smooth}
+body{margin:0;font:15px "Literata",Georgia,sans-serif}
+a,button{color:inherit;text-decoration:none;cursor:pointer}
+header,footer,.hero,main>section{width:89%;max-width:1440px;margin:auto}
+header,footer,nav,.brand,.actions,.glass,.primary,small{display:flex;align-items:center}
+header,footer{justify-content:space-between;padding:23px 0}
+
+
+
+
+.glass,.primary{border-radius:40px;padding:0 23px;height:50px;gap:10px;font-weight:500}
+.glass{background:linear-gradient(#ffffff12,#ffffff06);border:1px solid #ffffff38}
+
+.primary{background:white;color:black;font-weight:bold;width:fit-content}
+.primary span{font:22px Arial}
+.primary:hover{box-shadow:0 0 28px #fff4}
+.glass:hover{background:#262626}
+/* Keep the wave full bleed while text follows the header margins. */
+.hero{display:grid;grid-template-columns:44% 56%;align-items:center;min-height:clamp(640px,85svh,980px);position:relative;perspective:1500px;padding-bottom:5vh;isolation:isolate}
+main{overflow:clip}
+canvas{position:absolute;width:100vw;left:50%;transform:translateX(-50%);height:100%;top:0;z-index:-1;mask-image:linear-gradient(black 85%,transparent)}
+.copy{z-index:1}
+small{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#ccc;gap:12px}
+
+h1,h2,h3{font-family:'Literata',Georgia,serif;font-weight:400;letter-spacing:-.055em}
+h1{font-size:min(5.5vw,89px);line-height:1;margin:30px 0 24px}
+em{color:#ccc}
+p,li{color:#b6b6b6;line-height:1.65;font-size:17px}
+.copy p{max-width:390px;width:94%;font-size:clamp(17px,1.35vw,21px)}
+.actions{gap:14px;margin-top:34px;flex-wrap:wrap}
+/* Independent depth planes keep the phone in front during pointer tilt. */
+.stage{position:relative;aspect-ratio:1.55;transform-style:preserve-3d;transition:transform .35s ease-out}
+.stage:before{content:"";position:absolute;inset:-40%;background:radial-gradient(ellipse,#48494b88,transparent 65%);transform:translateZ(-100px);pointer-events:none}
+button{padding:0;background:#111}
+.stage button{position:absolute;overflow:hidden;cursor:zoom-in;border:2px solid #888;box-shadow:0 0 0 3px #222,0 0 0 4px #555,0 25px 60px #000c;transition:scale .3s}
+.stage button:hover{scale:1.035}
+.stage img{display:block;width:100%}
+.desktop{width:94%;right:0;top:4%;border-radius:2% / 4%;transform:rotateY(-13deg) rotateZ(2deg);aspect-ratio:1.9}
+.stage .desktop img{width:112%;margin:-1% 0 0 -8%}
+.phone{width:23%;bottom:-5%;left:5%;border-radius:15% / 7%;transform:translateZ(65px) rotateY(10deg) rotateZ(-5deg);padding:4px}
+.phone img{border-radius:inherit}
+main>section:not(.hero){padding:90px 0}
+h2{font-size:clamp(40px,5vw,80px);margin:22px 0 45px}
+
+
+h3{font-size:32px;margin:20px 0 0}
+
+
+summary{cursor:pointer;padding:10px 0;font-size:17px}
+details p{max-width:650px;margin-top:0}
+footer{color:#aaa}
+dialog{background:#111;border:1px solid #555;padding:0;border-radius:14px}
+dialog::backdrop{background:#000d}
+dialog img{display:block;max-width:91vw;max-height:88svh}
+dialog button{position:absolute;right:8px;top:8px;border:1px solid #777;border-radius:50%;width:36px;height:36px;font-size:24px}
+@media(max-width:950px){
+.hero{grid-template-columns:1fr;padding:60px 0 100px;gap:50px}
+h1{font-size:clamp(44px,12vw,84px)}
+.stage{width:94%;max-width:640px;margin:auto}
+
+
+}
+@media(max-width:600px){
+
+
+.actions a{font-size:14px;padding:0 15px}
+.actions{gap:9px}
+small{font-size:10px}
+.phone{padding:2px;transform:translateZ(20px) rotateZ(-5deg)}
+main>section:not(.hero){padding:55px 0}
+}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+.stage,.stage button{transition:none}
+.stage button:hover{scale:1}
+}
+
+
+
+/* Operon's floating navigation keeps the release and source links accessible. */
+header,footer{font-family:"Open Sans",Arial,sans-serif}
+header{position:sticky;top:0;z-index:50;padding:16px 0 0}
+.bar{display:flex;align-items:center;justify-content:space-between;width:100%;padding:9px 10px 9px 18px;border:1px solid #ffffff26;background:#111c;backdrop-filter:blur(22px);border-radius:60px}
+.brand{font-size:1.05rem;font-weight:700;letter-spacing:-.025em;gap:10px}
+.brand img{width:28px}
+nav{gap:4px}
+nav a{padding:8px 14px;border-radius:40px;font-size:14px;font-weight:500}
+nav a:hover{background:#ffffff14}
+nav .glass{margin-left:6px;height:38px;background:white;color:black;font-weight:600;gap:6px}
+nav .glass:hover{background:#ddd}
+nav svg{display:none}
+section{scroll-margin-top:80px}
+button{font:inherit}
+.stage:before{display:none}
+h1{letter-spacing:-.065em}
+.copy p{max-width:450px}
+/* The card spacing is measured from the rendered track for seamless wrapping. */
+.rail{display:flex;overflow-x:auto;gap:20px;scrollbar-width:none;overscroll-behavior-x:contain}
+#start{border:1px solid #303030;border-radius:28px;background:linear-gradient(140deg,#151515,#050505)}
+article{flex:0 0 min(84%,420px);padding:20px 26px 20px 0}
+li small{color:#999}
+h3{line-height:1.25}
+/* Steps stay in reading order even when scripting is disabled. */
+#setup{display:grid;grid-template-columns:42% 1fr;align-items:start;gap:6%}
+.guide{position:sticky;top:24vh}
+ol{list-style:none;padding:0;margin:0}
+li:last-child{padding-bottom:0;}
+li:before{content:"";position:absolute;left:0;top:7px;width:11px;height:11px;border-radius:50%;background:black;border:1px solid #777}
+.reached:before{background:white}
+.current:before{box-shadow:0 0 0 7px #ffffff20,0 0 20px #fff}
+.current small{color:white}
+main>#start{display:flex;align-items:center;justify-content:space-between;gap:32px;flex-wrap:wrap;padding:5vw;margin-bottom:65px}
+#start h2{font-size:clamp(34px,4vw,65px);margin-bottom:16px}
+#start p{max-width:480px}
+#start .actions{margin:0}
+@media(max-width:760px){
+#setup{display:block}
+/* Reserve two lines so switching titles never shifts the timeline. */
+.guide{top:76px;z-index:2;background:linear-gradient(black 86%,transparent);padding:12px 0 20px}
+.guide h2{font-size:clamp(24px,5vw,34px);line-height:1.15;min-height:2.3em;margin:8px 0 0}
+nav a:not(.glass){display:none}
+}
+@media(max-width:480px){
+.actions a{padding:0 12px;font-size:13px}
+}
+
+/* Keep the rail unframed and let native touch gestures pan in either direction. */
+.rail{cursor:grab;user-select:none}
+.rail:active{cursor:grabbing}
+article svg{display:block;width:38px;height:38px;stroke-width:1.45}
+article h3{font-size:clamp(24px,2.2vw,32px)}
+main>#faq{max-width:850px;padding:32px 0 48px}
+#faq h2{font-size:clamp(28px,3vw,42px);margin:12px 0 18px}
+#faq p{font-size:15px}
+
+/* The rail ends at the last dot, regardless of wrapping or open details. */
+#setup ol{position:relative}
+#setup ol:before,#setup ol:after{content:"";position:absolute;left:6px;top:13px;width:1px;height:var(--end);background:#444}
+#setup ol:after{height:var(--progress);background:white}
+#setup li{position:relative;padding:0 0 66px 36px}
+#setup li:last-child{padding-bottom:0}
+#setup li:before{z-index:1}
+#setup h3{margin:0;font-size:clamp(24px,2.25vw,36px)}
+#setup button{display:block;background:transparent;border:0;text-align:left;letter-spacing:inherit;line-height:1.25;color:#aaa}
+#setup button:hover,#setup .current button{color:white}
+#setup small{margin:0 0 12px;line-height:24px;font-size:11px;letter-spacing:1px}
+#setup p{margin-bottom:0}
+#setup summary{font-size:16px}
+/* Keep permission names aligned with their explanations on narrow screens. */
+#setup details p,#setup dl{font-size:15px;line-height:1.6}
+#setup dt{color:white;font-weight:600;margin-top:16px}
+#setup dd{margin:4px 0 0}
+@media(max-width:760px){
+#setup li{padding:0 0 44px 25px}
+#setup small{font-size:10px;letter-spacing:.6px}
+}
+
+/* Keep the tutorial action compact beneath the active setup heading. */
+#setup .watch{display:inline-flex;align-items:center;gap:9px;border:1px solid #444;border-radius:40px;padding:10px 17px;color:white;background:#111;font-size:16px}
+#setup .watch:hover,.video-bar button:hover{background:#272727}
+#tutorial{color:white;max-width:94vw;max-height:92svh}
+.video-bar{display:flex;align-items:center;gap:4px;padding:10px}
+.video-bar button{position:static;width:auto;height:36px;padding:0 12px;border:0;border-radius:24px;color:white;font-size:15px}
+.video-bar button[aria-pressed=true]{background:white;color:black}
+.video-bar button:last-child{margin-left:auto;font-size:24px}
+#tutorial video{display:block;width:100%;max-width:90vw;max-height:calc(90svh - 60px);background:black}
+#tutorial p{padding:0 16px;font-size:15px}
+#tutorial a{text-decoration:underline}
+@media(max-width:760px){
+#setup .watch{font-size:14px;padding:7px 12px}
+.video-bar button{font-size:13px;padding:0 8px}
+}
