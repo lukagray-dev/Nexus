@@ -61,7 +61,7 @@ Most monitoring apps upload your family's camera, audio, location, and messages 
 
 ## **Why Nexus?**
 
-Hi, I'm **Luka Gray (aka Soumo Mukherjee)**.
+Hi, I'm **Luka Gray**.
 
 I initially built an early prototype of this project, but it relied on heavy Electron wrappers, bulky devservers, and fragmented scripts. Electron desktop applications routinely consume 300MB to 500MB of RAM just sitting idle, and routing sensitive family video and audio streams through central servers presents serious privacy and security risks.
 
@@ -368,7 +368,7 @@ Contributions are welcome! Before submitting major architectural modifications, 
 
 <br/>
 
-Built by **Luka Gray (aka Soumo Mukherjee)** • West Bengal, India • 2026  
+Built by **Luka Gray** • West Bengal, India • 2026<br>
 *"Privacy is not an afterthought; it is the foundation of family safety."*  
 **[GitHub](https://github.com/lukagray-dev) • [Instagram](https://www.instagram.com/lukagray.official) • [Email](mailto:heylukagray@gmail.com)**
 
